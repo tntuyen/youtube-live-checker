@@ -35,7 +35,7 @@ No account, no server, no tracking. Your channel list and settings stay in your 
 YouTube Live Checker is an independent extension and is not affiliated with or endorsed by YouTube or Google.
 ```
 
-- Category: Entertainment
+- Category: Tools
 - Language: English (name and summary in 6 languages come from `_locales`)
 - Store icon: `images/icon128.png`
 - Screenshots (1280×800, in this order): `store/screenshot-1.png` … `screenshot-4.png`
