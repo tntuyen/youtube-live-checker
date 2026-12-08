@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YouTube Live Checker",
+    "description": "Extension name (brand, not translated)"
+  },
+  "extDesc": {
+    "message": "查看你喜愛的 YouTube 頻道誰正在直播，開播時收到通知，並在影片上觀看彈幕聊天。",
+    "description": "Store / extensions page description, max 132 characters"
+  }
+}

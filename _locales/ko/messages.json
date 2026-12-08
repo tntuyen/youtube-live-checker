@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YouTube Live Checker",
+    "description": "Extension name (brand, not translated)"
+  },
+  "extDesc": {
+    "message": "즐겨 찾는 YouTube 채널의 라이브 여부를 확인하고, 라이브 시작 알림을 받고, 영상 위로 흐르는 채팅을 보세요.",
+    "description": "Store / extensions page description, max 132 characters"
+  }
+}

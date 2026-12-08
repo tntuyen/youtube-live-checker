@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Live Checker — Privacy Policy</title>
+<meta name="claude:search" content="Privacy policy of the YouTube Live Checker browser extension. A plain, formal document that explains what the extension stores, what it sends over the network, how the flying chat works, why each browser permission is needed and how to contact the developer. Readers scroll through short sections and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: formal, calm, a policy that reads like a well-set memo
+   IDEA: a printed one-sheet from the developer, black on white
+   PICTURE: the "in short" statement set large, framed like a stamp
+   COLOUR and TYPE: white, black, concrete grey planes, one safety-yellow mark; Hanken Grotesk
+   LAYOUT: one 720px column, tables that stack on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141414,#ececea);--muted:light-dark(#5b5b58,#a6a6a1);--plane:light-dark(#efefec,#252524);--line:light-dark(#d8d8d4,#3a3a38);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,72px) max(5vw,18px) 64px}
+header p{margin:0;color:var(--muted);font-size:15px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:600;margin:.25em 0 .35em;text-wrap:balance}
+.short{position:relative;margin:28px 0 8px;padding:22px 24px 22px 30px;background:var(--plane);border-radius:4px;font-size:clamp(18px,2.6vw,21px);line-height:1.45;font-weight:500}
+.short::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--mark);border-radius:4px 0 0 4px}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 8px;padding:0;list-style:none;font-size:15px}
+.toc a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);border-color:var(--ink)}
+h2{font-size:22px;line-height:1.2;font-weight:600;margin:44px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+p,li{max-width:68ch}
+ul{padding-left:1.2em}li{margin:6px 0}
+strong{font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px}
+th{text-align:left;font-weight:600;padding:9px 12px 9px 0;border-bottom:2px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:500}
+code{font-size:.92em;overflow-wrap:anywhere}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+  <header>
+    <p>YouTube Live Checker · browser extension</p>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: 9 December 2026</p>
+  </header>
+
+  <p class="short">The extension has no server of its own. It does not collect, sell or share your data. Everything it saves stays in your browser.</p>
+
+  <p>YouTube Live Checker shows which of your saved YouTube channels are live, notifies you when one goes live, and can show the live chat flying across the video (“flying chat”).</p>
+
+  <ul class="toc">
+    <li><a href="#stores">What it stores</a></li>
+    <li><a href="#network">Network</a></li>
+    <li><a href="#chat">Live chat</a></li>
+    <li><a href="#files">Files</a></li>
+    <li><a href="#permissions">Permissions</a></li>
+    <li><a href="#changes">Changes</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <h2 id="stores">What the extension stores</h2>
+  <p>All data is kept with Chrome’s extension storage, inside your browser.</p>
+  <table class="stack">
+    <thead><tr><th>Data</th><th>Where</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Your channel list: channel links, names, channel IDs, avatar image links</td><td>On this device</td><td>To know which channels to check</td></tr>
+      <tr><td>Last live status of each channel: live / upcoming / offline, stream title, start time, viewer count</td><td>On this device</td><td>To show the list instantly</td></tr>
+      <tr><td>Settings: check interval, notifications, popup size, flying chat options, folded list sections</td><td>On this device</td><td>To remember your choices</td></tr>
+      <tr><td>Language and dark mode</td><td>Chrome sync storage</td><td>To keep the same look on your other computers, if you use Chrome Sync</td></tr>
+    </tbody>
+  </table>
+  <p>Nothing is sent to the developer or to any third party. Removing the extension deletes all of this data.</p>
+
+  <h2 id="network">What the extension sends over the network</h2>
+  <ul>
+    <li><strong>To YouTube (www.youtube.com) only.</strong> The extension opens the public page of each saved channel to see whether it is live. These requests are sent <strong>without your cookies or YouTube account</strong>, so YouTube sees them as an anonymous visitor. In regions where YouTube shows a cookie consent page, the extension asks YouTube for the “reject all” choice on its own requests, so that the check can work.</li>
+    <li><strong>Channel avatars</strong> are loaded from YouTube’s image servers, the same way YouTube’s own pages load them.</li>
+  </ul>
+  <p>The extension uses no analytics, no tracking, no advertising and no remote code.</p>
+
+  <h2 id="chat">Live chat (flying chat)</h2>
+  <p>On a YouTube live stream, the extension reads the chat messages that YouTube already shows on the page (name, message, emoji, Super Chat amount) and draws them over the video. Messages are only kept in memory while they fly across the screen. They are never stored or sent anywhere.</p>
+
+  <h2 id="files">Files</h2>
+  <ul>
+    <li><strong>Export</strong> saves your channel list as a text file, in the folder you choose.</li>
+    <li><strong>Import</strong> reads a text file that you pick.</li>
+  </ul>
+  <p>These files never leave your computer through the extension.</p>
+
+  <h2 id="permissions">Permissions</h2>
+  <table class="stack">
+    <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Access to www.youtube.com</td><td>Checking channel pages; showing flying chat on YouTube; the right-click “Add to Live Checker” menu</td></tr>
+      <tr><td><code>storage</code></td><td>Saving your channel list and settings</td></tr>
+      <tr><td><code>alarms</code></td><td>Checking the channels at the interval you set</td></tr>
+      <tr><td><code>notifications</code></td><td>Telling you when a channel goes live</td></tr>
+      <tr><td><code>downloads</code></td><td>Saving the exported channel list to the folder you choose</td></tr>
+      <tr><td><code>contextMenus</code></td><td>The right-click “Add to Live Checker” menu on YouTube pages</td></tr>
+      <tr><td><code>declarativeNetRequestWithHostAccess</code></td><td>Asking YouTube for “reject all” cookie consent on the extension’s own requests</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="children">Children</h2>
+  <p>The extension is not directed at children and does not knowingly collect any personal information.</p>
+
+  <h2 id="changes">Changes</h2>
+  <p>If this policy changes, the new version will be published at this address with a new “Last updated” date.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions about this policy: <a href="mailto:kanguru86@gmail.com">kanguru86@gmail.com</a></p>
+
+  <footer>YouTube Live Checker is an independent extension and is not affiliated with or endorsed by YouTube or Google.</footer>
+</main>
+</body>
+</html>

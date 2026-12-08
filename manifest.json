@@ -1,0 +1,57 @@
+{
+   "manifest_version": 3,
+   "name": "__MSG_extName__",
+   "default_locale": "en",
+   "version": "2.0",
+   "description": "__MSG_extDesc__",
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp0DZ+/oDNLPwAM0bpk9F6DM4QeeBWyulBI4xVikgFN3zH1y7YZY8CQApt2wE18d5zhsVvCnbsnvZG10zNlwZng+XdVdtJXanD/gDz/VXL3wj//kZBSY3ejtpbZ7iGDR+5B4q8ePbd92qpwmGJTlmpvzC/hSayPwwm2S6dsRYnyArpT9S8XJgizI4BivD+Ui5Z/ifaQhfYRsENaNuidna5sDEkvpBEKSZP1AISqVv7RtZNYwwMRuEKNOSKbG1pTHC0HoeuLaGvuKcSXrHEOg6MYNVbJ81IJDN9q3wM0UsrpeoMWLj45N9Lrd+ZpuygTObBvDF77epj3pMw0qsNrI55wIDAQAB",
+   "action": {
+      "default_popup": "popup.html",
+      "default_title": "__MSG_extName__"
+   },
+   "background": {
+      "service_worker": "background.js",
+      "type": "module"
+   },
+   "content_scripts": [
+      {
+         "matches": [
+            "https://www.youtube.com/*"
+         ],
+         "js": [
+            "danmaku.js"
+         ],
+         "css": [
+            "danmaku.css"
+         ],
+         "run_at": "document_idle"
+      },
+      {
+         "matches": [
+            "https://www.youtube.com/live_chat*"
+         ],
+         "js": [
+            "chat-frame.js"
+         ],
+         "all_frames": true,
+         "run_at": "document_idle"
+      }
+   ],
+   "permissions": [
+      "storage",
+      "alarms",
+      "notifications",
+      "downloads",
+      "contextMenus",
+      "declarativeNetRequestWithHostAccess"
+   ],
+   "host_permissions": [
+      "https://www.youtube.com/*"
+   ],
+   "icons": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+   }
+}

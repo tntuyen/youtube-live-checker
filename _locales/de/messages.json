@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YouTube Live Checker",
+    "description": "Extension name (brand, not translated)"
+  },
+  "extDesc": {
+    "message": "Sieh, welche deiner YouTube-Lieblingskanäle live sind, werde beim Start benachrichtigt und lass den Chat übers Video fliegen.",
+    "description": "Store / extensions page description, max 132 characters"
+  }
+}

@@ -1,0 +1,57 @@
+/* Flying chat over the YouTube player. Every class is prefixed "ylc-" to avoid clashing with YouTube. */
+.ylc-dm-layer {
+  position: absolute; inset: 0; z-index: 25; overflow: hidden; pointer-events: none;
+  font-family: "YouTube Noto", Roboto, "Segoe UI", Arial, sans-serif;
+  font-size: var(--ylc-font, 20px);
+}
+.ylc-dm-item {
+  position: absolute; left: 0; display: flex; align-items: center; gap: 0.35em;
+  white-space: nowrap; will-change: transform; line-height: 1.25;
+  color: #fff; font-weight: 500;
+  /* classic danmaku outline: readable on any video */
+  text-shadow: 0 0 1px #000, 1px 1px 1px rgba(0, 0, 0, 0.85);
+}
+.ylc-dm-author { font-size: 0.62em; font-weight: 400; opacity: 0.85; }
+/* Channel owner (yellow), moderators (blue), members (green): the whole message takes the name colour */
+.ylc-dm-role-owner { color: #ffd600; }
+.ylc-dm-role-moderator { color: #5e84f1; }
+.ylc-dm-role-member { color: #2ba640; }
+.ylc-dm-emoji { height: 1.15em; width: auto; vertical-align: middle; }
+
+/* Super Chat / Super Sticker: pill in the sender's tier colour */
+.ylc-dm-paid {
+  padding: 0.1em 0.6em; border-radius: 99px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  background: var(--ylc-paid, #ffca28); color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.ylc-dm-paid .ylc-dm-author { opacity: 1; font-weight: 600; }
+.ylc-dm-paid .ylc-dm-emoji { height: 1.6em; }
+
+/* New / returning member */
+.ylc-dm-member {
+  padding: 0.1em 0.6em; border-radius: 99px; background: rgba(15, 157, 88, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.ylc-dm-member .ylc-dm-author { color: #fff; opacity: 1; }
+
+/* Toggle button in the player's right controls, styled like YouTube's CC button */
+.ylc-dm-toggle { position: relative; }
+.ylc-dm-toggle svg {
+  width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ylc-dm-toggle[aria-pressed="false"] svg { opacity: 0.6; }
+.ylc-dm-bar {
+  display: none; position: absolute; left: 30%; right: 30%; bottom: 9px;
+  height: 3px; border-radius: 2px; background: #f00;
+}
+.ylc-dm-toggle[aria-pressed="true"] .ylc-dm-bar { display: block; }
+
+/* "Show sender names" off: hide the name on normal messages (Super Chat / member pills keep it) */
+.ylc-dm-noauthor .ylc-dm-item:not(.ylc-dm-paid):not(.ylc-dm-member) .ylc-dm-author { display: none; }
+
+/* Hidden chat iframe used while YouTube's chat panel is closed (kept rendered, just off-screen) */
+.ylc-dm-source {
+  position: fixed; left: -10000px; top: 0; width: 400px; height: 600px;
+  border: 0; opacity: 0; pointer-events: none;
+}

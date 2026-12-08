@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "YouTube Live Checker",
+    "description": "Extension name (brand, not translated)"
+  },
+  "extDesc": {
+    "message": "お気に入りの YouTube チャンネルのライブ状況を確認し、配信開始の通知を受け取り、動画上に流れるチャットを楽しめます。",
+    "description": "Store / extensions page description, max 132 characters"
+  }
+}
