@@ -1,9 +1,13 @@
 # YouTube Live Checker (v2.0)
 
-Chrome extension (Manifest V3) that shows which saved YouTube channels are live.
+Chrome extension (Manifest V3) that shows which saved YouTube channels are live, notifies you when one goes live, and flies the live chat across the video.
+
+- Chrome Web Store: https://chromewebstore.google.com/detail/cjonhbhcncimkbafmkjdkngnomfmjnok
+- Privacy policy: https://tntuyen.github.io/youtube-live-checker/privacy.html
+- Issues / support: https://github.com/tntuyen/youtube-live-checker/issues
 
 ## Install / update
-`chrome://extensions` → Developer mode → **Load unpacked** → `C:\youtube-live-checker` (or press ⟳ on the existing card).
+`chrome://extensions` → Developer mode → **Load unpacked** → this folder (or press ⟳ on the existing card).
 The `key` in `manifest.json` keeps the extension ID fixed, so the saved channel list survives updates. Do not remove it.
 
 ## Files
@@ -40,10 +44,9 @@ Start time = `startTimestamp` (only on the handle page), viewers = `originalView
 - Dark mode: `chrome.storage.sync.darkMode` (unchanged from v1.0).
 
 Import/export format: one channel per line, `name,url` (v1.0 compatible; a line may also be just a URL or `@handle`).
-v1.0 backup: `C:\youtube-live-checker-v1.0-backup`.
 
 ## Chrome Web Store package
 - `pwsh -File build.ps1` → `dist\youtube-live-checker-<version>.zip`: only the extension's own files (whitelist in the script), `key` removed from `manifest.json`. Bump `version` in `manifest.json` before each upload.
 - Name / description are localised in `_locales/<locale>/messages.json` (en default; vi, zh_TW, ko, ja, de). Store description max 132 characters.
-- Privacy policy: `PRIVACY.md` (source) and `docs/privacy.html` (the hosted page, published as a claude.ai artifact). Keep both in step with any new permission or data use.
+- Privacy policy: `PRIVACY.md` (source) and `docs/privacy.html`, served by GitHub Pages from `docs/` (`docs/index.html` redirects to it). Keep both in step with any new permission or data use.
 - First run without a saved language uses the browser's UI language (`detectLang()` in `i18n.js`).

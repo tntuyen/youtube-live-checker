@@ -4,6 +4,7 @@
    "default_locale": "en",
    "version": "2.0",
    "description": "__MSG_extDesc__",
+   "homepage_url": "https://github.com/tntuyen/youtube-live-checker",
    "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp0DZ+/oDNLPwAM0bpk9F6DM4QeeBWyulBI4xVikgFN3zH1y7YZY8CQApt2wE18d5zhsVvCnbsnvZG10zNlwZng+XdVdtJXanD/gDz/VXL3wj//kZBSY3ejtpbZ7iGDR+5B4q8ePbd92qpwmGJTlmpvzC/hSayPwwm2S6dsRYnyArpT9S8XJgizI4BivD+Ui5Z/ifaQhfYRsENaNuidna5sDEkvpBEKSZP1AISqVv7RtZNYwwMRuEKNOSKbG1pTHC0HoeuLaGvuKcSXrHEOg6MYNVbJ81IJDN9q3wM0UsrpeoMWLj45N9Lrd+ZpuygTObBvDF77epj3pMw0qsNrI55wIDAQAB",
    "action": {
       "default_popup": "popup.html",
