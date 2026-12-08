@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>shot4</title>
+<link rel="stylesheet" href="frame.css">
+<style>
+  .top { position: absolute; left: 0; right: 0; top: 46px; text-align: center; }
+  .top .brand { justify-content: center; }
+  .top h1 { margin: 18px 0 10px; font-size: 48px; }
+  .top p.lead { margin: 0 auto; max-width: none; font-size: 21px; }
+  .pair { position: absolute; left: 0; right: 0; top: 262px; display: flex; justify-content: center; gap: 44px; }
+  .popup { width: calc(420px * 1.12); height: calc(520px * 1.12); }
+  .popup iframe { width: 420px; height: 520px; transform: scale(1.12); transform-origin: 0 0; }
+  .popup.dark { background: #111114; transform: translateY(26px); }
+</style></head>
+<body>
+<div class="top">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></span>YouTube Live Checker</div>
+  <h1>Your language. Light or dark.</h1>
+  <p class="lead">English · Tiếng Việt · 繁體中文 · 한국어 · 日本語 · Deutsch</p>
+</div>
+<div class="pair">
+  <div class="popup"><iframe src="/ext/popup.html?lang=ja&view=settings"></iframe></div>
+  <div class="popup dark"><iframe src="/ext/popup.html?lang=de&dark=1&view=main"></iframe></div>
+</div>
+</body></html>

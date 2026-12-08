@@ -50,3 +50,4 @@ Import/export format: one channel per line, `name,url` (v1.0 compatible; a line 
 - Name / description are localised in `_locales/<locale>/messages.json` (en default; vi, zh_TW, ko, ja, de). Store description max 132 characters.
 - Privacy policy: `PRIVACY.md` (source) and `docs/privacy.html`, served by GitHub Pages from `docs/` (`docs/index.html` redirects to it). Keep both in step with any new permission or data use.
 - First run without a saved language uses the browser's UI language (`detectLang()` in `i18n.js`).
+- Store screenshots: `store/screenshot-1..4.png` (1280×800). Regenerate with `pwsh -File store\render.ps1` after UI changes: it runs the real popup with sample data (`store/src/mock.js`) in headless Chrome; channels, chat names and the video scene are invented.

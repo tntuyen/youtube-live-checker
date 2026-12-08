@@ -1,0 +1,33 @@
+/* Shared look of the store screenshots: 1280×800, brand red, white headline, real popup in an iframe */
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+body {
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; color: #fff;
+  background:
+    radial-gradient(900px 600px at 85% 20%, rgba(255, 120, 120, 0.35), transparent 60%),
+    radial-gradient(700px 500px at 10% 100%, rgba(80, 0, 20, 0.55), transparent 70%),
+    linear-gradient(135deg, #ff3b55 0%, #d90429 45%, #8d0420 100%);
+  position: relative;
+}
+body::after { /* faint dot texture */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 1px, transparent 1.2px); background-size: 22px 22px;
+  mask-image: linear-gradient(90deg, #000, transparent 55%);
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 20px; opacity: 0.95; }
+.brand .logo { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: #fff; color: #e0002a; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.brand svg { width: 22px; height: 22px; }
+h1 { font-size: 54px; line-height: 1.04; letter-spacing: -0.02em; margin: 26px 0 18px; font-weight: 700; text-wrap: balance; }
+p.lead { font-size: 22px; line-height: 1.45; margin: 0; opacity: 0.92; max-width: 30ch; }
+ul.points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; font-size: 19px; }
+ul.points li { display: flex; gap: 12px; align-items: center; }
+ul.points li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.22); flex: none; }
+
+/* left text column + right popup */
+.split { position: absolute; inset: 0; display: grid; grid-template-columns: 470px 1fr; align-items: center; padding: 0 70px; }
+.popup {
+  position: relative; justify-self: center; border-radius: 16px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 80px rgba(40, 0, 10, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transform-origin: center;
+}
+.popup iframe { display: block; border: 0; }

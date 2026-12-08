@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>shot1</title>
+<link rel="stylesheet" href="frame.css">
+<style>
+  .popup { width: calc(420px * 1.32); height: calc(560px * 1.32); }
+  .popup iframe { width: 420px; height: 560px; transform: scale(1.32); transform-origin: 0 0; }
+</style></head>
+<body>
+<div class="split">
+  <div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></span>YouTube Live Checker</div>
+    <h1>See who’s live right now</h1>
+    <p class="lead">Your favourite channels in one compact list — live, upcoming and offline.</p>
+    <ul class="points">
+      <li>Stream title, duration and viewers</li>
+      <li>Notification the moment a channel goes live</li>
+      <li>Add any channel in one click</li>
+    </ul>
+  </div>
+  <div class="popup"><iframe src="/ext/popup.html?lang=en&view=main"></iframe></div>
+</div>
+</body></html>

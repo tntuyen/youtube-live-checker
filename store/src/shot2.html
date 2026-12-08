@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>shot2</title>
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="/ext/danmaku.css">
+<style>
+  .top { position: absolute; left: 70px; right: 70px; top: 40px; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  .top h1 { margin: 14px 0 0; font-size: 46px; }
+  .top p.lead { max-width: 34ch; font-size: 19px; text-align: right; }
+  .player {
+    position: absolute; left: 70px; right: 70px; top: 190px; height: 570px; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(40, 0, 10, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.2); background: #000;
+  }
+  .player > svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); }
+  .progress { position: absolute; left: 16px; right: 16px; bottom: 50px; height: 4px; border-radius: 2px; background: #f00; }
+  .controls { position: absolute; left: 16px; right: 16px; bottom: 10px; height: 34px; display: flex; align-items: center; gap: 16px; color: #fff; font: 600 14px "Segoe UI", sans-serif; }
+  .controls svg { width: 24px; height: 24px; }
+  .live-dot { display: inline-flex; align-items: center; gap: 7px; }
+  .live-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #f00; }
+  .controls .right { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+  .ylc-dm-toggle { position: relative; width: 40px; height: 34px; padding: 0 2px; background: none; border: 0; }
+  .ylc-dm-toggle svg { width: 36px; height: 36px; }
+  .ylc-dm-layer { --ylc-font: 27px; }
+  .ylc-dm-item { will-change: auto; }
+  .tag { position: absolute; right: 22px; top: 18px; padding: 7px 14px; border-radius: 99px; background: rgba(0, 0, 0, 0.55); color: #fff; font: 600 14px "Segoe UI", sans-serif; backdrop-filter: blur(6px); }
+</style></head>
+<body>
+<div class="top">
+  <div>
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></span>YouTube Live Checker</div>
+    <h1>Live chat flies across the video</h1>
+  </div>
+  <p class="lead">Also in fullscreen and with the chat panel closed. Super Chats, members and moderators stand out.</p>
+</div>
+
+<div class="player">
+  <!-- illustrated stream scene (no real video) -->
+  <svg class="scene" viewBox="0 0 1140 570" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1446"/><stop offset="0.45" stop-color="#6b2f7a"/><stop offset="0.75" stop-color="#ff7a59"/><stop offset="1" stop-color="#ffc46b"/></linearGradient>
+      <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff4c2"/><stop offset="0.6" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#2a1550"/></linearGradient>
+    </defs>
+    <rect width="1140" height="570" fill="url(#sky)"/>
+    <g fill="#fff" opacity="0.7"><circle cx="120" cy="60" r="1.6"/><circle cx="300" cy="110" r="1.2"/><circle cx="520" cy="40" r="1.4"/><circle cx="760" cy="90" r="1.1"/><circle cx="980" cy="50" r="1.5"/><circle cx="880" cy="150" r="1"/><circle cx="210" cy="170" r="1"/></g>
+    <circle cx="690" cy="355" r="150" fill="url(#sun)"/>
+    <circle cx="690" cy="355" r="62" fill="#fff1c9"/>
+    <path d="M0 330 L120 250 L230 310 L360 210 L480 300 L560 260 L700 330 L820 230 L960 300 L1060 250 L1140 290 L1140 420 L0 420 Z" fill="#7a3a7d" opacity="0.85"/>
+    <path d="M0 370 L90 320 L200 360 L330 290 L450 360 L600 320 L760 370 L900 310 L1030 360 L1140 330 L1140 420 L0 420 Z" fill="#4b2366"/>
+    <path d="M0 400 L140 360 L300 395 L470 350 L640 398 L820 360 L1000 400 L1140 370 L1140 430 L0 430 Z" fill="#2c1546"/>
+    <rect y="420" width="1140" height="150" fill="url(#water)"/>
+    <g fill="#fff4c2" opacity="0.55"><rect x="640" y="440" width="100" height="4" rx="2"/><rect x="610" y="462" width="160" height="4" rx="2"/><rect x="655" y="486" width="70" height="3" rx="1.5"/><rect x="630" y="508" width="120" height="3" rx="1.5"/></g>
+    <g fill="#160a26">
+      <path d="M60 430 l30 -110 l30 110 z"/><path d="M110 430 l22 -80 l22 80 z"/><path d="M1030 430 l34 -126 l34 126 z"/><path d="M990 430 l22 -78 l22 78 z"/><path d="M1090 430 l20 -70 l20 70 z"/>
+    </g>
+  </svg>
+
+  <!-- flying chat, built with the extension's own classes (danmaku.css) -->
+  <div class="ylc-dm-layer" style="opacity:.95">
+    <div class="ylc-dm-item ylc-dm-text ylc-dm-role-owner" style="top:10px;transform:translateX(70px)"><span class="ylc-dm-author">Pixel Forge</span><span class="ylc-dm-text">thank you for 40K everyone!! 🎉</span></div>
+    <div class="ylc-dm-item ylc-dm-text" style="top:10px;transform:translateX(640px)"><span class="ylc-dm-author">mika_plays</span><span class="ylc-dm-text">that jump was insane 🔥</span></div>
+    <div class="ylc-dm-item ylc-dm-paid" style="top:49px;transform:translateX(260px);--ylc-paid:#e91e63"><span class="ylc-dm-author">sakura_77 · ¥1,000</span><span class="ylc-dm-text">世界記録おめでとう！</span></div>
+    <div class="ylc-dm-item ylc-dm-text" style="top:49px;transform:translateX(760px)"><span class="ylc-dm-author">jonas.b</span><span class="ylc-dm-text">Hallo aus Berlin 👋</span></div>
+    <div class="ylc-dm-item ylc-dm-text ylc-dm-role-member" style="top:88px;transform:translateX(30px)"><span class="ylc-dm-author">quang.dev</span><span class="ylc-dm-text">Chúc mừng kỷ lục mới!</span></div>
+    <div class="ylc-dm-item ylc-dm-text ylc-dm-role-moderator" style="top:88px;transform:translateX(520px)"><span class="ylc-dm-author">lena_k</span><span class="ylc-dm-text">GG, clip incoming 👏</span></div>
+    <div class="ylc-dm-item ylc-dm-text" style="top:88px;transform:translateX(890px)"><span class="ylc-dm-author">minjun</span><span class="ylc-dm-text">대박!!!</span></div>
+    <div class="ylc-dm-item ylc-dm-member" style="top:127px;transform:translateX(180px)"><span class="ylc-dm-author">Ana Souza · New member</span><span class="ylc-dm-text">finally joined 💚</span></div>
+    <div class="ylc-dm-item ylc-dm-text" style="top:127px;transform:translateX(700px)"><span class="ylc-dm-author">wei_chen</span><span class="ylc-dm-text">太強了</span></div>
+    <div class="ylc-dm-item ylc-dm-text" style="top:166px;transform:translateX(90px)"><span class="ylc-dm-author">noah</span><span class="ylc-dm-text">one more run? 👀</span></div>
+    <div class="ylc-dm-item ylc-dm-paid" style="top:166px;transform:translateX(560px);--ylc-paid:#1e88e5"><span class="ylc-dm-author">tom.h · $5.00</span><span class="ylc-dm-text">for the next attempt</span></div>
+  </div>
+
+  <div class="bar"></div>
+  <div class="progress"></div>
+  <div class="controls">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    <span class="live-dot">LIVE</span>
+    <div class="right">
+      <button class="ylc-dm-toggle" aria-pressed="true">
+        <svg viewBox="0 0 36 36"><path d="M9 11h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M12 16h12"/><path d="M12 20h8"/></svg>
+        <span class="ylc-dm-bar"></span>
+      </button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    </div>
+  </div>
+</div>
+</body></html>
