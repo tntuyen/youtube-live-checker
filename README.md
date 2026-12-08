@@ -2,7 +2,7 @@
 
 Chrome extension (Manifest V3) that shows which saved YouTube channels are live, notifies you when one goes live, and flies the live chat across the video.
 
-- Chrome Web Store: https://chromewebstore.google.com/detail/cjonhbhcncimkbafmkjdkngnomfmjnok
+- Chrome Web Store: https://tntuyen.github.io/youtube-live-checker/store
 - Privacy policy: https://tntuyen.github.io/youtube-live-checker/privacy.html
 - Issues / support: https://github.com/tntuyen/youtube-live-checker/issues
 
