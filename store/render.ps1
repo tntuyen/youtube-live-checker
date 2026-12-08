@@ -1,4 +1,4 @@
-# Renders the Chrome Web Store screenshots (1280×800) into this folder: screenshot-1..4.png,
+# Renders the Chrome Web Store screenshots (1280×800) into this folder: screenshot-1..4.png, promo-small.png (440×280),
 # the store icon (store-icon.png) and the extension icons (..\images\icon16/32/48/128.png) from src/icon.html.
 # The real popup runs with sample data (src/mock.js); all channels, names and the video scene are invented.
 # Run: pwsh -File store\render.ps1   (needs Node.js and Google Chrome)
@@ -22,6 +22,11 @@ try {
             "--screenshot=$png" "http://127.0.0.1:8765/shot$n.html" 2>&1 | Out-Null
         Write-Host "screenshot-$n.png"
     }
+    # Small promo tile (440×280, opaque)
+    & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 `
+        --user-data-dir=$profileDir --no-first-run "--window-size=440,280" --virtual-time-budget=2000 `
+        "--screenshot=$(Join-Path $here 'promo-small.png')" "http://127.0.0.1:8765/promo-small.html" 2>&1 | Out-Null
+    Write-Host 'promo-small.png'
     # Icons: transparent background. 128 keeps the 16px store padding; 16–48 are cropped to fill the toolbar slot.
     $icons = @(
         @{ size = 128; crop = 0; file = Join-Path $here 'store-icon.png' },

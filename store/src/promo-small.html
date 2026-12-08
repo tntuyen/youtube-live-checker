@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>promo-small</title>
+<!-- Chrome Web Store small promo tile: 440×280, no transparency. Same brand as the screenshots. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 440px; height: 280px; overflow: hidden; }
+  body {
+    position: relative; color: #fff; font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(320px 220px at 88% 10%, rgba(255, 140, 140, 0.4), transparent 65%),
+      radial-gradient(300px 220px at 0% 100%, rgba(80, 0, 20, 0.55), transparent 70%),
+      linear-gradient(135deg, #ff3b55 0%, #d90429 50%, #8d0420 100%);
+  }
+  .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 34px; gap: 14px; }
+  .head { display: flex; align-items: center; gap: 16px; }
+  .icon { width: 84px; height: 84px; flex: none; filter: drop-shadow(0 10px 18px rgba(60, 0, 12, 0.45)); }
+  h1 { margin: 0; font-size: 31px; line-height: 1.05; font-weight: 700; letter-spacing: -0.015em; }
+  p { margin: 0; font-size: 17px; line-height: 1.35; opacity: 0.95; }
+  /* a few chat lines flying across the bottom, echoing the flying-chat feature */
+  .fly { position: absolute; left: 0; right: 0; bottom: 20px; height: 46px; }
+  .fly span { position: absolute; white-space: nowrap; font-weight: 700; font-size: 14px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45); opacity: 0.9; }
+  .fly .pill { padding: 2px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); }
+</style></head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <svg class="icon" viewBox="16 16 96 96" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe3e7"/></linearGradient>
+      </defs>
+      <rect x="16" y="16" width="96" height="96" rx="24" fill="url(#bg)"/>
+      <g fill="none" stroke="#e8102f" stroke-width="7" stroke-linecap="round">
+        <path d="M49.5 49.5 a20.5 20.5 0 0 0 0 29"/><path d="M78.5 49.5 a20.5 20.5 0 0 1 0 29"/>
+        <path d="M39 39 a35.4 35.4 0 0 0 0 50"/><path d="M89 39 a35.4 35.4 0 0 1 0 50"/>
+      </g>
+      <circle cx="64" cy="64" r="8.5" fill="#e8102f"/>
+    </svg>
+    <h1>YouTube<br>Live Checker</h1>
+  </div>
+  <p>See who’s live now — and watch the chat fly.</p>
+</div>
+<div class="fly">
+  <span style="left:34px;top:0">GG 👏</span>
+  <span class="pill" style="left:118px;top:-2px">🎉 40K!</span>
+  <span style="left:230px;top:2px">so good 🔥</span>
+  <span style="left:338px;top:-1px">대박!!</span>
+  <span style="left:80px;top:24px">Hallo 👋</span>
+  <span style="left:190px;top:26px">one more run?</span>
+  <span class="pill" style="left:292px;top:23px">💚 new member</span>
+</div>
+</body></html>
