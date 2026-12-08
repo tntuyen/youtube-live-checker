@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>icon preview</title>
+<style>
+  body { margin: 0; width: 900px; height: 380px; display: grid; grid-template-columns: 1fr 1fr; font: 13px "Segoe UI", sans-serif; }
+  .pane { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; }
+  .light { background: #f4f5f7; color: #555; } .dark { background: #1b1b20; color: #aaa; }
+  .row { display: flex; align-items: flex-end; gap: 26px; }
+  .row div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  iframe { border: 0; background: transparent; }
+</style></head>
+<body>
+  <div class="pane light"><div class="row">
+    <div><iframe src="icon.html?s=128" width="128" height="128"></iframe>128</div>
+    <div><iframe src="icon.html?s=48&crop=1" width="48" height="48"></iframe>48</div>
+    <div><iframe src="icon.html?s=32&crop=1" width="32" height="32"></iframe>32</div>
+    <div><iframe src="icon.html?s=16&crop=1" width="16" height="16"></iframe>16</div>
+  </div>Light background</div>
+  <div class="pane dark"><div class="row">
+    <div><iframe src="icon.html?s=128" width="128" height="128"></iframe>128</div>
+    <div><iframe src="icon.html?s=48&crop=1" width="48" height="48"></iframe>48</div>
+    <div><iframe src="icon.html?s=32&crop=1" width="32" height="32"></iframe>32</div>
+    <div><iframe src="icon.html?s=16&crop=1" width="16" height="16"></iframe>16</div>
+  </div>Dark background</div>
+</body></html>
